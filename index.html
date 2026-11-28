@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Dannita ⭐</title>
+<style>
+:root{--paper:#fffaf2;--ink:#6b3f55;--pink:#e58bb0;--gold:#d9a21b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#f6e3f0;font-family:Georgia,'Times New Roman',serif;display:flex;justify-content:center;padding:24px 14px 60px;overflow-x:hidden;min-height:100vh}
+body:before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(160deg,#ffd9e8,#e6dcff 50%,#fff0c9);z-index:0}
+.wrap{width:100%;max-width:470px;position:relative;z-index:2}
+.st{position:fixed;pointer-events:none;z-index:1;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+#envw{margin:14vh auto 0;width:260px;text-align:center;cursor:pointer;perspective:800px}
+.env{position:relative;width:260px;height:170px;background:#ffd0e1;border-radius:10px;box-shadow:0 12px 28px rgba(200,110,150,.35);animation:fl 3s ease-in-out infinite}
+.env:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:10px;background:linear-gradient(135deg,transparent 49%,#f9bcd3 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 49%,#f9bcd3 50%) right/50% 100% no-repeat}
+.flap{position:absolute;top:0;left:0;width:100%;height:95px;background:#f9bcd3;-webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%);-webkit-backface-visibility:hidden;transform-origin:top;-webkit-transition:-webkit-transform .9s ease;transition:transform .9s ease;z-index:3}
+.seal{position:absolute;left:50%;top:66px;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;background:#fff6d6;display:flex;align-items:center;justify-content:center;z-index:4;box-shadow:0 3px 8px rgba(0,0,0,.2),0 0 0 3px #f5c542;animation:bt 1.4s infinite;transition:all .5s}
+@keyframes bt{50%{transform:translateX(-50%) scale(1.15)}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.env.open{animation:none}.env.open .flap{transform:rotateX(180deg)}
+.env.open .seal{opacity:0;transform:translateX(-50%) scale(2.2);animation:none}
+.nm{color:#c2527f;font-size:28px;font-style:italic;margin-top:24px}.tp{color:#8a5a73;font-size:15px}
+#letter{display:none;background:var(--paper);border-radius:22px;padding:34px 26px 30px;box-shadow:0 14px 36px rgba(200,110,150,.3);border:3px solid #f5c542;outline:2px dotted rgba(229,139,176,.7);outline-offset:-12px;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(120px) scale(.85) rotate(-2deg)}to{opacity:1;transform:none}}
+.top{text-align:center;font-size:30px;letter-spacing:6px}
+.mus{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:20;border:2px solid #f5c542;background:#fff6d6;color:#8a3d63;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 10px rgba(200,110,150,.3)}
+h1{font-size:38px;font-weight:normal;font-style:italic;text-align:center;margin:2px 0;background:linear-gradient(90deg,#e58bb0,#d9a21b,#b79cf0,#e58bb0);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:250% center}}
+.line{height:3px;margin:10px auto 22px;border-radius:3px;background:linear-gradient(90deg,transparent,#f5c542,transparent);width:0;animation:gr 1.6s .8s ease forwards}
+@keyframes gr{to{width:100%}}
+.r{color:var(--ink);font-size:18px;line-height:1.8;margin:0 0 18px;opacity:0;transition:all 1s ease}
+.r.L{transform:translateX(-50px)}.r.R{transform:translateX(50px)}.r.show{opacity:1;transform:none}
+.stk{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:8px 0 12px;padding:7px 18px 7px 11px;background:var(--c);border:2px solid #f5c542;border-radius:999px;opacity:0;transform:translateY(12px) scale(.9);transition:all 1s cubic-bezier(.3,1.5,.5,1)}
+.stk.flip{margin-left:auto}.stk.show{opacity:1;transform:none}.stk .em{display:flex;animation:tw 3s infinite}
+.stk .lb{font-size:16px;font-style:italic;color:#8a3d63}
+.end{text-align:center;font-style:italic;font-size:25px;color:#c2527f;margin-top:26px;opacity:0;transform:scale(.7);transition:all 1.2s cubic-bezier(.3,1.6,.5,1)}
+.end.show{opacity:1;transform:none}
+.f{position:fixed;pointer-events:none;z-index:9;animation:fly linear forwards}
+@keyframes fly{to{transform:translateY(-115vh) translateX(var(--dx)) rotate(60deg);opacity:0}}
+</style></head><body>
+<button class="mus" id="mus" onclick="toggleMusic()">🎵 Música</button>
+<div class="wrap">
+<div id="envw" onclick="openIt()"><div class="env" id="env"><div class="flap"></div><div class="seal"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></div></div><div class="nm">Para Dannita</div><div class="tp">Toca la estrellita para abrir</div></div>
+<div id="letter"><div class="top">⭐🌟⭐</div><h1>Dannita ✨</h1><div class="line"></div>
+<p class="r L">Dannita, mi niña, quería escribirte porque hay cosas bonitas que se sienten y a veces se quedan sin decir.</p>
+<div class="stk " style="--c:#ffe0ec"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Mi niña perseverante</span></div>
+<p class="r R">Sé lo mucho que te costó llegar a medicina, mi niña. Pasaste por momentos muy duros para entrar y aun así no soltaste tu sueño. Esa fuerza para ir por lo que quieres, a toda costa, me inspira muchísimo. Vas a ser una doctora increíble, de esas que además de saber, cuidan con el corazón.</p>
+<div class="stk flip" style="--c:#e6dcff"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Tu buen corazón</span></div>
+<p class="r L">Eres una persona buena de verdad, Dannita, de las que casi ya no se encuentran. Se nota en cómo tratas a la gente y en todo lo que haces sin esperar nada a cambio.</p>
+<div class="stk " style="--c:#fff0c9"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Lo que más me gusta de ti</span></div>
+<p class="r R">Me encanta hablar contigo. Contigo las horas se sienten como segundos, y cuando me doy cuenta ya pasó toda la tarde. Y todavía me acuerdo de nuestras travesuras en once, cuando abríamos la caja de los celulares con un gancho del pelo, jajaja. Todavía me saca una sonrisa cada vez que lo recuerdo.</p>
+<div class="stk flip" style="--c:#d9f3ea"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Mi lucecita en la oscuridad</span></div>
+<p class="r L">Estuviste conmigo en mis momentos más oscuros: cuando perdí a Nicolás, y cuando las crisis de ansiedad y esa situación tan dura me tenían abajo. Fuiste mi lucecita cuando todo estaba apagado. Eso se me quedó guardado en el alma. Hoy miro hacia adelante con más ganas, y en gran parte es gracias a ti.</p>
+<div class="stk " style="--c:#ffe3d3"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Siempre ahí</span></div>
+<p class="r R">Nunca me diste la espalda, bebé. Al contrario, me cuidaste y estuviste presente cada vez que te necesité. No se me olvida y nunca lo voy a dar por hecho.</p>
+<div class="stk flip" style="--c:#e6dcff"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Gracias, Dannita</span></div>
+<p class="r L">Gracias por tu paciencia, por tus cuidados y por ser un apoyo tan grande en mi vida. Eres de las mejores cosas que me han pasado.</p>
+<div class="stk " style="--c:#d9f3ea"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Lo que nos falta vivir</span></div>
+<p class="r R">Todavía nos faltan muchísimas cosas por vivir: helados a deshoras, planes improvisados, chistes que solo nosotros entendemos, tus primeras guardias y todas las historias que me vas a contar. Y el día que te pongas la bata de doctora, voy a estar aplaudiéndote en primera fila, haciendo más ruido que nadie.</p>
+<div class="stk flip" style="--c:#ffe0ec"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Amigos por muchos años</span></div>
+<p class="r L">Esta amistad la quiero cuidar por mucho, mucho tiempo. Quiero que sigamos contándonos todo, celebrándonos los logros y que cuando seamos viejitos todavía nos estemos molestando.</p>
+<p class="r R">Dannita, esto apenas empieza. Gracias por estar, y gracias por todo lo que todavía nos queda por vivir.</p>
+<div class="end" id="end">Te quiero muchísimo, mi niña hermosa 💛<br><span style="font-size:19px">Por muchos años más, mi Dannita ⭐</span></div>
+</div></div>
+<script>
+
+/* ===== Música original (Web Audio): nana tierna con cajita de música, pad cálido y reverb ===== */
+var AC=null,master=null,verb=null,mOn=true,beat=60/76,bar=beat*3,nextBar=0,barIdx=0,tmr=null,keep=null;
+var SIL="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+function mf(m){return 440*Math.pow(2,(m-69)/12)}
+var NM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function nt(n){return 12*(parseInt(n.slice(-1))+1)+NM[n[0]]}
+var CH=[[0,'C'],[9,'A'],[5,'F'],[7,'G'],[0,'C'],[4,'E'],[5,'F'],[7,'G']];
+var TRI={C:[0,4,7],A:[9,12,16],F:[5,9,12],G:[7,11,14],E:[4,7,11]};
+var MEL=[
+ [['G5',1],['E5',1],['G5',1]],
+ [['A5',1.5],['G5',.5],['E5',1]],
+ [['F5',1],['A5',1],['C6',1]],
+ [['B5',2],['G5',1]],
+ [['E5',1],['G5',1],['C6',1]],
+ [['B5',1.5],['G5',.5],['E5',1]],
+ [['A5',1],['G5',1],['F5',1]],
+ [['D5',1],['F5',1],['G5',1]]
+];
+function mkVerb(){var len=AC.sampleRate*2.6,b=AC.createBuffer(2,len,AC.sampleRate);
+ for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ var cv=AC.createConvolver();cv.buffer=b;return cv}
+function box(f,t,dur,vol){
+ var o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();
+ o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*3;
+ var g2=AC.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);o.connect(g);
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ g.connect(master);var w=AC.createGain();w.gain.value=.55;g.connect(w);w.connect(verb);
+ o.start(t);o2.start(t);o.stop(t+dur+.1);o2.stop(t+dur+.1)}
+function pad(f,t,dur,vol){
+ var o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain();
+ o.type='triangle';o.frequency.value=f;o.detune.value=(Math.random()*10-5);
+ fl.type='lowpass';fl.frequency.value=700;
+ g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+dur*.45);
+ g.gain.linearRampToValueAtTime(0.0001,t+dur+.4);
+ o.connect(fl);fl.connect(g);g.connect(master);var w=AC.createGain();w.gain.value=.6;g.connect(w);w.connect(verb);
+ o.start(t);o.stop(t+dur+.5)}
+function sched(i,t){
+ var k=i%8,c=CH[k],root=c[0],name=c[1],tr=TRI[name],base=48+root;
+ // bajo suave
+ pad(mf(base-12+ (name==='A'?12:0)),t,bar,.07);
+ // pad cálido
+ tr.forEach(function(x){pad(mf(60+x-(x>11?12:0)),t,bar,.035)});
+ // arpegio cajita de música (6 corcheas)
+ var p=[0,2,1,2,1,2];
+ for(var j=0;j<6;j++){var x=tr[p[j]%3];box(mf(72+x-(x>11?12:0)-12+ (j%2?0:0)),t+j*beat/2,1.4,.075)}
+ // melodía
+ var pos=0;MEL[k].forEach(function(n){box(mf(nt(n[0])),t+pos*beat,1.8,.15);pos+=n[1]});
+}
+function pump(){
+ while(nextBar<AC.currentTime+3){sched(barIdx,nextBar);nextBar+=bar;barIdx++}
+}
+function startMusic(){
+ try{
+  var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  if(!AC){AC=new C();
+   var comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=0;
+   verb=mkVerb();var vg=AC.createGain();vg.gain.value=.9;verb.connect(vg);vg.connect(master);
+   master.connect(comp);comp.connect(AC.destination);
+   // truco iOS: reproducir un audio silencioso para que suene aunque el interruptor esté en silencio
+   try{keep=new Audio(SIL);keep.loop=true;keep.setAttribute('playsinline','');keep.play().catch(function(){})}catch(e){}
+   // sonido de arranque inmediato (desbloquea el audio en iOS)
+   var b=AC.createBuffer(1,1,22050),sc=AC.createBufferSource();sc.buffer=b;sc.connect(AC.destination);sc.start(0);
+  }
+  if(AC.resume)AC.resume();
+  nextBar=AC.currentTime+.15;barIdx=0;pump();
+  master.gain.cancelScheduledValues(AC.currentTime);master.gain.setValueAtTime(master.gain.value,AC.currentTime);
+  master.gain.linearRampToValueAtTime(.9,AC.currentTime+4);
+  if(tmr)clearInterval(tmr);tmr=setInterval(pump,500);
+  mOn=true;document.getElementById('mus').textContent='🎵 Música';
+ }catch(e){}
+}
+function toggleMusic(){
+ if(!AC){startMusic();return}
+ var b=document.getElementById('mus');
+ if(mOn){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(0,AC.currentTime,.15);mOn=false;b.textContent='🔇 Música'}
+ else{if(AC.resume)AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.9,AC.currentTime,.3);mOn=true;b.textContent='🎵 Música'}
+}
+document.addEventListener('visibilitychange',function(){if(AC&&!document.hidden&&AC.resume)AC.resume()});
+
+var A=['⭐','🌟','✨'];
+for(var i=0;i<28;i++){var s=document.createElement('div');s.className='st';s.textContent=A[i%3];s.style.left=Math.random()*96+'%';s.style.top=Math.random()*96+'%';s.style.fontSize=(10+Math.random()*14)+'px';s.style.animationDelay=Math.random()*3+'s';document.body.appendChild(s)}
+function rise(){var d=document.createElement('div');d.className='f';d.textContent=A[Math.floor(Math.random()*3)];d.style.left=Math.random()*95+'%';d.style.bottom='-30px';d.style.fontSize=(16+Math.random()*14)+'px';d.style.setProperty('--dx',(Math.random()*80-40)+'px');d.style.animationDuration=(5+Math.random()*4)+'s';document.body.appendChild(d);setTimeout(function(){d.remove()},9500)}
+function openIt(){var e=document.getElementById('env');if(e.classList.contains('open'))return;e.classList.add('open');startMusic();document.getElementById('mus').style.display='block';
+setTimeout(function(){document.getElementById('envw').style.display='none';document.getElementById('letter').style.display='block';
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('show')})},{threshold:.2});
+document.querySelectorAll('.r,.end,.stk').forEach(function(x){io.observe(x)});
+for(var i=0;i<22;i++)setTimeout(rise,i*220);setInterval(rise,2200)},1100)}
+</script></body></html>
