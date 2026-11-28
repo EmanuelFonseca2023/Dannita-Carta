@@ -5,12 +5,13 @@
 <style>
 :root{--paper:#fffaf2;--ink:#6b3f55;--pink:#e58bb0;--gold:#d9a21b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:#f6e3f0;font-family:Georgia,'Times New Roman',serif;display:flex;justify-content:center;padding:24px 14px 60px;overflow-x:hidden;min-height:100vh}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:#f6e3f0;font-family:Georgia,'Times New Roman',serif;display:flex;justify-content:center;padding:clamp(16px,4vw,48px) clamp(12px,3vw,24px) 70px;overflow-x:hidden;min-height:100vh;min-height:100dvh}
 body:before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(160deg,#ffd9e8,#e6dcff 50%,#fff0c9);z-index:0}
-.wrap{width:100%;max-width:470px;position:relative;z-index:2}
+.wrap{width:100%;max-width:clamp(320px,92vw,680px);position:relative;z-index:2}
 .st{position:fixed;pointer-events:none;z-index:1;animation:tw 3s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
-#envw{margin:14vh auto 0;width:260px;text-align:center;cursor:pointer;perspective:800px}
+#envw{margin:12vh auto 0;margin-top:12dvh;width:260px;-webkit-transform-origin:top center;transform-origin:top center;text-align:center;cursor:pointer;perspective:800px}
 .env{position:relative;width:260px;height:170px;background:#ffd0e1;border-radius:10px;box-shadow:0 12px 28px rgba(200,110,150,.35);animation:fl 3s ease-in-out infinite}
 .env:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:10px;background:linear-gradient(135deg,transparent 49%,#f9bcd3 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 49%,#f9bcd3 50%) right/50% 100% no-repeat}
 .flap{position:absolute;top:0;left:0;width:100%;height:95px;background:#f9bcd3;-webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%);-webkit-backface-visibility:hidden;transform-origin:top;-webkit-transition:-webkit-transform .9s ease;transition:transform .9s ease;z-index:3}
@@ -20,23 +21,27 @@ body:before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:l
 .env.open{animation:none}.env.open .flap{transform:rotateX(180deg)}
 .env.open .seal{opacity:0;transform:translateX(-50%) scale(2.2);animation:none}
 .nm{color:#c2527f;font-size:28px;font-style:italic;margin-top:24px}.tp{color:#8a5a73;font-size:15px}
-#letter{display:none;background:var(--paper);border-radius:22px;padding:34px 26px 30px;box-shadow:0 14px 36px rgba(200,110,150,.3);border:3px solid #f5c542;outline:2px dotted rgba(229,139,176,.7);outline-offset:-12px;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
+#letter{display:none;background:var(--paper);border-radius:22px;padding:clamp(28px,4vw,52px) clamp(22px,4vw,48px) clamp(26px,3.5vw,44px);box-shadow:0 14px 36px rgba(200,110,150,.3);border:3px solid #f5c542;outline:2px dotted rgba(229,139,176,.7);outline-offset:-12px;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(120px) scale(.85) rotate(-2deg)}to{opacity:1;transform:none}}
-.top{text-align:center;font-size:30px;letter-spacing:6px}
+.top{text-align:center;font-size:clamp(28px,3vw + 14px,40px);letter-spacing:6px}
 .mus{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:20;border:2px solid #f5c542;background:#fff6d6;color:#8a3d63;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 10px rgba(200,110,150,.3)}
-h1{font-size:38px;font-weight:normal;font-style:italic;text-align:center;margin:2px 0;background:linear-gradient(90deg,#e58bb0,#d9a21b,#b79cf0,#e58bb0);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+h1{font-size:clamp(36px,5vw + 16px,60px);font-weight:normal;font-style:italic;text-align:center;margin:2px 0;background:linear-gradient(90deg,#e58bb0,#d9a21b,#b79cf0,#e58bb0);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
 @keyframes sh{to{background-position:250% center}}
 .line{height:3px;margin:10px auto 22px;border-radius:3px;background:linear-gradient(90deg,transparent,#f5c542,transparent);width:0;animation:gr 1.6s .8s ease forwards}
 @keyframes gr{to{width:100%}}
-.r{color:var(--ink);font-size:18px;line-height:1.8;margin:0 0 18px;opacity:0;transition:all 1s ease}
+.r{color:var(--ink);font-size:clamp(17px,1.2vw + 13px,22px);line-height:1.75;margin:0 0 18px;opacity:0;transition:all 1s ease}
 .r.L{transform:translateX(-50px)}.r.R{transform:translateX(50px)}.r.show{opacity:1;transform:none}
 .stk{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:8px 0 12px;padding:7px 18px 7px 11px;background:var(--c);border:2px solid #f5c542;border-radius:999px;opacity:0;transform:translateY(12px) scale(.9);transition:all 1s cubic-bezier(.3,1.5,.5,1)}
 .stk.flip{margin-left:auto}.stk.show{opacity:1;transform:none}.stk .em{display:flex;animation:tw 3s infinite}
-.stk .lb{font-size:16px;font-style:italic;color:#8a3d63}
-.end{text-align:center;font-style:italic;font-size:25px;color:#c2527f;margin-top:26px;opacity:0;transform:scale(.7);transition:all 1.2s cubic-bezier(.3,1.6,.5,1)}
+.stk .lb{font-size:clamp(15px,.8vw + 11px,19px);font-style:italic;color:#8a3d63}
+.end{text-align:center;font-style:italic;font-size:clamp(24px,2vw + 14px,34px);color:#c2527f;margin-top:26px;opacity:0;transform:scale(.7);transition:all 1.2s cubic-bezier(.3,1.6,.5,1)}
 .end.show{opacity:1;transform:none}
 .f{position:fixed;pointer-events:none;z-index:9;animation:fly linear forwards}
 @keyframes fly{to{transform:translateY(-115vh) translateX(var(--dx)) rotate(60deg);opacity:0}}
+@media (min-width:700px){#envw{zoom:1.35}.mus{font-size:16px}.stk{margin:12px 0 14px}}
+@media (min-width:1100px){#envw{zoom:1.6}.wrap{max-width:720px}}
+@media (max-width:380px){.stk .lb{font-size:14px}.stk{padding:6px 14px 6px 9px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body>
 <button class="mus" id="mus" onclick="toggleMusic()">🎵 Música</button>
 <div class="wrap">
