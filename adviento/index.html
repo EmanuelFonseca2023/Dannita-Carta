@@ -1,18 +1,25 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Calendario de Adviento 🎄</title>  <script type="module" crossorigin src="./assets/index-C8W_pApU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Bns4BsKU.css">
+<meta name="theme-color" content="#7d1f26">
+<title>Calendario de Adviento 🎄</title>  <script type="module" crossorigin src="./assets/index-C3HHWNxq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-X2C2CYd-.css">
 </head><body>
 <div class="snow far" id="far"></div><div class="snow near" id="near"></div>
 <div class="wrap">
-<header><h1>Calendario de Adviento 🎄</h1><p class="sub" id="sub"></p></header>
-<div class="bar">
- <button class="pill on" id="bTest">🧪 Modo prueba: ON</button>
- <button class="pill on" id="bSnd">🔔 Sonido: ON</button>
- <button class="pill" id="bRst">↺ Reiniciar</button>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <header><h1>Calendario de Adviento <span class="wob">🎄</span></h1><p class="sub" id="sub"></p><div class="prog" aria-hidden="true"><i id="pg"></i></div></header>
+  <div class="bar">
+    <button class="pill on" id="bMus">🎵 Música: ON</button>
+    <button class="pill on" id="bSnd">🔔 Efectos: ON</button>
+    <button class="pill" id="bEx">🎁 Extras</button>
+    <button class="pill on" id="bTest">🧪 Modo prueba: ON</button>
+    <button class="pill" id="bRst">↺ Reiniciar</button>
+  </div>
+  <div class="stage"><div class="box" id="box"><div class="bow">🎀</div><div class="board" id="board"></div><div class="glare" id="glare"></div></div><span class="deco d1">⛄</span><span class="deco d2">🐹</span></div>
+  <p class="foot" id="foot"></p>
+  <p class="made">Hecho con cariño 💛</p>
 </div>
-<div class="stage"><div class="box" id="box"><div class="bow">🎀</div><div class="board" id="board"></div><div class="glare" id="glare"></div></div></div>
-<p class="foot" id="foot"></p>
-</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true"><div class="card" id="card"></div></div>
+<div id="toast" role="status"></div>
 </body></html>
