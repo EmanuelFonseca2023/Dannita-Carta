@@ -24,18 +24,18 @@ body:before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:l
 #letter{display:none;background:var(--paper);border-radius:22px;padding:clamp(28px,4vw,52px) clamp(22px,4vw,48px) clamp(26px,3.5vw,44px);box-shadow:0 14px 36px rgba(200,110,150,.3);border:3px solid #f5c542;outline:2px dotted rgba(229,139,176,.7);outline-offset:-12px;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(120px) scale(.85) rotate(-2deg)}to{opacity:1;transform:none}}
 .top{text-align:center;font-size:clamp(28px,3vw + 14px,40px);letter-spacing:6px}
-.mus{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:20;border:2px solid #f5c542;background:#fff6d6;color:#8a3d63;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 10px rgba(200,110,150,.3)}
+.mus{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:20;border:2px solid #f5c542;background:#fff6d6;color:#8a3d63;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 10px rgba(200,110,150,.3)}#envw:focus-visible,.mus:focus-visible{outline:3px solid #f5c542;outline-offset:4px}
 h1{font-size:clamp(36px,5vw + 16px,60px);font-weight:normal;font-style:italic;text-align:center;margin:2px 0;background:linear-gradient(90deg,#e58bb0,#d9a21b,#b79cf0,#e58bb0);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
 @keyframes sh{to{background-position:250% center}}
 .line{height:3px;margin:10px auto 22px;border-radius:3px;background:linear-gradient(90deg,transparent,#f5c542,transparent);width:0;animation:gr 1.6s .8s ease forwards}
 @keyframes gr{to{width:100%}}
-.r{color:var(--ink);font-size:clamp(17px,1.2vw + 13px,22px);line-height:1.75;margin:0 0 18px;opacity:0;transition:all 1s ease}
-.r.L{transform:translateX(-50px)}.r.R{transform:translateX(50px)}.r.show{opacity:1;transform:none}
-.stk{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:8px 0 12px;padding:7px 18px 7px 11px;background:var(--c);border:2px solid #f5c542;border-radius:999px;opacity:0;transform:translateY(12px) scale(.9);transition:all 1s cubic-bezier(.3,1.5,.5,1)}
-.stk.flip{margin-left:auto}.stk.show{opacity:1;transform:none}.stk .em{display:flex;animation:tw 3s infinite}
+.r{color:var(--ink);font-size:clamp(17px,1.2vw + 13px,22px);line-height:1.75;margin:0 0 18px;transition:all 1s ease}
+html.js .r{opacity:0}html.js .r.L{transform:translateX(-50px)}html.js .r.R{transform:translateX(50px)}html.js .r.show{opacity:1;transform:none}
+.stk{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:8px 0 12px;padding:7px 18px 7px 11px;background:var(--c);border:2px solid #f5c542;border-radius:999px;transition:all 1s cubic-bezier(.3,1.5,.5,1)}html.js .stk{opacity:0;transform:translateY(12px) scale(.9)}
+.stk.flip{margin-left:auto}html.js .stk.show{opacity:1;transform:none}.stk .em{display:flex;animation:tw 3s infinite}
 .stk .lb{font-size:clamp(15px,.8vw + 11px,19px);font-style:italic;color:#8a3d63}
-.end{text-align:center;font-style:italic;font-size:clamp(24px,2vw + 14px,34px);color:#c2527f;margin-top:26px;opacity:0;transform:scale(.7);transition:all 1.2s cubic-bezier(.3,1.6,.5,1)}
-.end.show{opacity:1;transform:none}
+.end{text-align:center;font-style:italic;font-size:clamp(24px,2vw + 14px,34px);color:#c2527f;margin-top:26px;transition:all 1.2s cubic-bezier(.3,1.6,.5,1)}html.js .end{opacity:0;transform:scale(.7)}
+html.js .end.show{opacity:1;transform:none}
 .f{position:fixed;pointer-events:none;z-index:9;animation:fly linear forwards}
 @keyframes fly{to{transform:translateY(-115vh) translateX(var(--dx)) rotate(60deg);opacity:0}}
 @media (min-width:700px){#envw{zoom:1.35}.mus{font-size:16px}.stk{margin:12px 0 14px}}
@@ -45,7 +45,7 @@ h1{font-size:clamp(36px,5vw + 16px,60px);font-weight:normal;font-style:italic;te
 </style></head><body>
 <button class="mus" id="mus" onclick="toggleMusic()">🎵 Música</button>
 <div class="wrap">
-<div id="envw" onclick="openIt()"><div class="env" id="env"><div class="flap"></div><div class="seal"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></div></div><div class="nm">Para Dannita</div><div class="tp">Toca la estrellita para abrir</div></div>
+<div id="envw" role="button" tabindex="0" aria-label="Abrir la carta" onclick="openIt()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openIt()}"><div class="env" id="env"><div class="flap"></div><div class="seal"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></div></div><div class="nm">Para Dannita</div><div class="tp">Toca la estrellita para abrir</div></div>
 <div id="letter"><div class="top">⭐🌟⭐</div><h1>Dannita ✨</h1><div class="line"></div>
 <p class="r L">Dannita, mi niña, quería escribirte porque hay cosas bonitas que se sienten y a veces se quedan sin decir.</p>
 <div class="stk " style="--c:#ffe0ec"><span class="em"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2l3 6.5 7 .9-5.100 4.800 1.300 7L12 17.800 5.800 21.200l1.300-7L2 9.400l7-.9z" fill="#f5c542" stroke="#d9a21b" stroke-width="1" stroke-linejoin="round"/></svg></span><span class="lb">Mi niña perseverante</span></div>
@@ -68,9 +68,10 @@ h1{font-size:clamp(36px,5vw + 16px,60px);font-weight:normal;font-style:italic;te
 <div class="end" id="end">Te quiero muchísimo, mi niña hermosa 💛<br><span style="font-size:19px">Por muchos años más, mi Dannita ⭐</span></div>
 </div></div>
 <script>
+document.documentElement.classList.add('js');
 
 /* ===== Música original (Web Audio): nana tierna con cajita de música, pad cálido y reverb ===== */
-var AC=null,master=null,verb=null,mOn=true,beat=60/76,bar=beat*3,nextBar=0,barIdx=0,tmr=null,keep=null;
+var AC=null,master=null,verb=null,mOn=true,beat=60/76,bar=beat*3,nextBar=0,barIdx=0,tmr=null,keep=null,riseT=null;
 var SIL="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
 function mf(m){return 440*Math.pow(2,(m-69)/12)}
 var NM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -144,17 +145,22 @@ function startMusic(){
 function toggleMusic(){
  if(!AC){startMusic();return}
  var b=document.getElementById('mus');
- if(mOn){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(0,AC.currentTime,.15);mOn=false;b.textContent='🔇 Música'}
- else{if(AC.resume)AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.9,AC.currentTime,.3);mOn=true;b.textContent='🎵 Música'}
+ if(mOn){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(0,AC.currentTime,.15);mOn=false;if(tmr){clearInterval(tmr);tmr=null}b.textContent='🔇 Música'}
+ else{if(AC.resume)AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.9,AC.currentTime,.3);mOn=true;if(!tmr){nextBar=AC.currentTime+.15;pump();tmr=setInterval(pump,500)}b.textContent='🎵 Música'}
 }
-document.addEventListener('visibilitychange',function(){if(AC&&!document.hidden&&AC.resume)AC.resume()});
+function stopRise(){if(riseT){clearInterval(riseT);riseT=null}}
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){stopRise();if(tmr){clearInterval(tmr);tmr=null}}
+ else{if(AC&&AC.resume)AC.resume();if(mOn&&AC&&!tmr){nextBar=AC.currentTime+.15;pump();tmr=setInterval(pump,500)}if(document.getElementById('letter').style.display==='block'&&!riseT)riseT=setInterval(rise,2200)}
+});
 
 var A=['⭐','🌟','✨'];
 for(var i=0;i<28;i++){var s=document.createElement('div');s.className='st';s.textContent=A[i%3];s.style.left=Math.random()*96+'%';s.style.top=Math.random()*96+'%';s.style.fontSize=(10+Math.random()*14)+'px';s.style.animationDelay=Math.random()*3+'s';document.body.appendChild(s)}
 function rise(){var d=document.createElement('div');d.className='f';d.textContent=A[Math.floor(Math.random()*3)];d.style.left=Math.random()*95+'%';d.style.bottom='-30px';d.style.fontSize=(16+Math.random()*14)+'px';d.style.setProperty('--dx',(Math.random()*80-40)+'px');d.style.animationDuration=(5+Math.random()*4)+'s';document.body.appendChild(d);setTimeout(function(){d.remove()},9500)}
-function openIt(){var e=document.getElementById('env');if(e.classList.contains('open'))return;e.classList.add('open');startMusic();document.getElementById('mus').style.display='block';
+function openIt(){var e=document.getElementById('env');if(e.classList.contains('open'))return;e.classList.add('open');startMusic();var mb=document.getElementById('mus');mb.style.display='block';if(!AC)mb.textContent='🔇 Música';
 setTimeout(function(){document.getElementById('envw').style.display='none';document.getElementById('letter').style.display='block';
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('show')})},{threshold:.2});
-document.querySelectorAll('.r,.end,.stk').forEach(function(x){io.observe(x)});
-for(var i=0;i<22;i++)setTimeout(rise,i*220);setInterval(rise,2200)},1100)}
+var bits=document.querySelectorAll('.r,.end,.stk');
+if(!('IntersectionObserver' in window)){bits.forEach(function(x){x.classList.add('show')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('show')})},{threshold:.2});bits.forEach(function(x){io.observe(x)})}
+for(var i=0;i<22;i++)setTimeout(rise,i*220);if(!riseT)riseT=setInterval(rise,2200)},1100)}
 </script></body></html>
