@@ -157,10 +157,12 @@ document.addEventListener('visibilitychange',function(){
 var A=['⭐','🌟','✨'];
 for(var i=0;i<28;i++){var s=document.createElement('div');s.className='st';s.textContent=A[i%3];s.style.left=Math.random()*96+'%';s.style.top=Math.random()*96+'%';s.style.fontSize=(10+Math.random()*14)+'px';s.style.animationDelay=Math.random()*3+'s';document.body.appendChild(s)}
 function rise(){var d=document.createElement('div');d.className='f';d.textContent=A[Math.floor(Math.random()*3)];d.style.left=Math.random()*95+'%';d.style.bottom='-30px';d.style.fontSize=(16+Math.random()*14)+'px';d.style.setProperty('--dx',(Math.random()*80-40)+'px');d.style.animationDuration=(5+Math.random()*4)+'s';document.body.appendChild(d);setTimeout(function(){d.remove()},9500)}
-function openIt(){var e=document.getElementById('env');if(e.classList.contains('open'))return;e.classList.add('open');startMusic();var mb=document.getElementById('mus');mb.style.display='block';if(!AC)mb.textContent='🔇 Música';
+function openIt(){var e=document.getElementById('env');if(e.classList.contains('open'))return;e.classList.add('open');if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'carta-dannita',title:'Carta para Dannita abierta',event:true})}startMusic();var mb=document.getElementById('mus');mb.style.display='block';if(!AC)mb.textContent='🔇 Música';
 setTimeout(function(){document.getElementById('envw').style.display='none';document.getElementById('letter').style.display='block';
 var bits=document.querySelectorAll('.r,.end,.stk');
 if(!('IntersectionObserver' in window)){bits.forEach(function(x){x.classList.add('show')})}
 else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('show')})},{threshold:.2});bits.forEach(function(x){io.observe(x)})}
 for(var i=0;i<22;i++)setTimeout(rise,i*220);if(!riseT)riseT=setInterval(rise,2200)},1100)}
-</script></body></html>
+</script>
+<script data-goatcounter="https://emanuel-fonseca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
