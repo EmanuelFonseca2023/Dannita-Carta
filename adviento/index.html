@@ -17,9 +17,29 @@
   </div>
   <div class="stage"><div class="box" id="box"><div class="bow">🎀</div><div class="board" id="board"></div><div class="glare" id="glare"></div></div><span class="deco d1">⛄</span><span class="deco d2">🐹</span></div>
   <p class="foot" id="foot"></p>
-  <p class="made">Hecho con cariño 💛</p>
+  <p class="made">Hecho con cariño 💛<br></p>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="card-title"><div class="card" id="card"></div></div>
 <div id="toast" role="status"></div>
 <script src="./assets/index-C3HHWNxq.js?v=20261130e"></script>
+
+<!-- GoatCounter: visitas anónimas, sin cookies. Reemplaza emanuel-fonseca por el código que elegiste en goatcounter.com -->
+<script>
+(function () {
+  // Tus pruebas no cuentan: si abres el link con ?prueba, este navegador queda excluido.
+  try { if (/[?&]prueba\b/.test(location.search)) localStorage.setItem('skipgc', 't'); } catch (e) {}
+  // Cuenta cada casilla que se abre (solo cuenta que se abrió el día N, no quién la abrió).
+  document.addEventListener('click', function (e) {
+    var p = e.target.closest && e.target.closest('.panel'); if (!p) return;
+    var s = p.closest('.slot'); if (!s) return;
+    var d = s.getAttribute('data-d') || s.id.slice(1);
+    setTimeout(function () {
+      if (s.classList.contains('open') && window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: 'dia-' + d, title: 'Día ' + d + ' abierto', event: true });
+      }
+    }, 80);
+  }, true);
+})();
+</script>
+<script data-goatcounter="https://emanuel-fonseca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
